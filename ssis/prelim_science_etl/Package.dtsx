@@ -1,0 +1,2003 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/18/2026 7:50:06 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-MBVPEOS"
+  DTS:CreatorName="DESKTOP-MBVPEOS\User"
+  DTS:DTSID="{D60942C8-59E0-4EF4-87B2-56091AFC1F10}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="27"
+  DTS:VersionGUID="{3F95FD16-C6AF-4385-B3EC-51A3C4B4623C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-MBVPEOS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9E9C3982-48BB-41ED-863D-EF5E3683A922}"
+      DTS:ObjectName="DESKTOP-MBVPEOS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-MBVPEOS;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-prelim_science_etl-{9E9C3982-48BB-41ED-863D-EF5E3683A922}DESKTOP-MBVPEOS;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-MBVPEOS.prelim_science_dw]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{227CB5A4-6CDD-47D3-9403-E174D1F472C8}"
+      DTS:ObjectName="DESKTOP-MBVPEOS.prelim_science_dw">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-MBVPEOS;Initial Catalog=prelim_science_dw;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{227CB5A4-6CDD-47D3-9403-E174D1F472C8}DESKTOP-MBVPEOS.prelim_science_dw;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[prelim_science_srce_file]"
+      DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
+      DTS:Description="prelim_science Student Marks Connection Manager"
+      DTS:DTSID="{9A83F892-0DA7-4625-8494-DBB2364933F1}"
+      DTS:ObjectName="prelim_science_srce_file">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="7177"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\User\Desktop\LEARN\DataEngineering\DE_School_Report_ETL\prelim-science-marks-ssis\data\prelim_science_students_marks.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="student_id"
+              DTS:DTSID="{414F91C5-6A89-4FB8-A6BC-F7BE4B852F93}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="student_name"
+              DTS:DTSID="{1F5AE465-F7ED-4A9A-8118-4C2D76411AD3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="grade"
+              DTS:DTSID="{55274C97-56B1-4A4E-8360-60C0FF338EB7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="mathematics_mark"
+              DTS:DTSID="{6418AE0E-0C6E-405A-B667-4F3A3C13BA82}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="physical_science_mark"
+              DTS:DTSID="{8E0B9D52-119F-4731-916F-77803DC9FABF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="life_sciences_mark"
+              DTS:DTSID="{B07FD0A2-D07E-4E06-9688-B241DFFE9FBA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="english_home_language_mark"
+              DTS:DTSID="{DE3602FE-8D4C-40A0-87BA-B9023E670CD5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="life_orientation_mark"
+              DTS:DTSID="{2C18B101-5A60-4954-B7AB-57FBFEC1315D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="information_technology_mark"
+              DTS:DTSID="{B5301810-B8A3-4AD4-8B88-EB7226A87D99}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="agricultural_science_mark"
+              DTS:DTSID="{4B27C809-EAAC-41EF-BC95-A5B44C0DBCFF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="total_mark"
+              DTS:DTSID="{ADD1CDB8-A423-4AB5-8557-449B00E7FA95}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="average_mark"
+              DTS:DTSID="{BB8331AB-58BF-4CF6-A2C2-353D71FF0A93}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\01_truncate_bronze_tables"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{027B0CC2-A3CE-446F-820C-17E9FE613009}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="01_truncate_bronze_tables"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{227CB5A4-6CDD-47D3-9403-E174D1F472C8}"
+          SQLTask:SqlStatementSource="IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = N'bronze')&#xA;    EXEC(N'CREATE SCHEMA bronze');&#xA;&#xA;IF OBJECT_ID(N'bronze.grade_10_raw', N'U') IS NOT NULL&#xA;    TRUNCATE TABLE bronze.grade_10_raw;&#xA;ELSE&#xA;    CREATE TABLE bronze.grade_10_raw (&#xA;        student_id VARCHAR(50), student_name VARCHAR(150), grade VARCHAR(50),&#xA;        mathematics_mark VARCHAR(50), physical_science_mark VARCHAR(50),&#xA;        life_sciences_mark VARCHAR(50), english_home_language_mark VARCHAR(50),&#xA;        life_orientation_mark VARCHAR(50), information_technology_mark VARCHAR(50),&#xA;        agricultural_science_mark VARCHAR(50), total_mark VARCHAR(50), average_mark VARCHAR(50)&#xA;    );&#xA;&#xA;IF OBJECT_ID(N'bronze.grade_11_raw', N'U') IS NOT NULL&#xA;    TRUNCATE TABLE bronze.grade_11_raw;&#xA;ELSE&#xA;    SELECT TOP 0 * INTO bronze.grade_11_raw FROM bronze.grade_10_raw;&#xA;&#xA;IF OBJECT_ID(N'bronze.grade_12_raw', N'U') IS NOT NULL&#xA;    TRUNCATE TABLE bronze.grade_12_raw;&#xA;ELSE&#xA;    SELECT TOP 0 * INTO bronze.grade_12_raw FROM bronze.grade_10_raw;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{8C1169C2-FB37-4E07-8BD5-A74CF74B8351}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task\Conditional Split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split"
+              usesDispositions="true"
+              validateExternalMetadata="False">
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\Conditional Split.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\Conditional Split.Inputs[Conditional Split Input].Columns[grade]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="grade"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[grade]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\Conditional Split.Outputs[grade_10]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="grade_10"
+                  synchronousInputId="Package\Data Flow Task\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[FINDSTRING]([TRIM](#{Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[grade]}),"10",1) &gt; 0</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">FINDSTRING(TRIM(grade),"10",1) &gt; 0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Data Flow Task\Conditional Split.Outputs[grade_11]"
+                  description="Output 2 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="grade_11"
+                  synchronousInputId="Package\Data Flow Task\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[FINDSTRING]([TRIM](#{Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[grade]}),"11",1) &gt; 0</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">FINDSTRING(TRIM(grade),"11",1) &gt; 0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">1</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Data Flow Task\Conditional Split.Outputs[grade_12]"
+                  description="Output 3 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="grade_12"
+                  synchronousInputId="Package\Data Flow Task\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[FINDSTRING]([TRIM](#{Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[grade]}),"12",1) &gt; 0</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">FINDSTRING(TRIM(grade),"12",1) &gt; 0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">2</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Data Flow Task\Conditional Split.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\Data Flow Task\Conditional Split.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Data Flow Task\Conditional Split.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Data Flow Task\Conditional Split.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\grade_10_dest"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="grade_10_dest"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[bronze].[grade_10_raw]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\grade_10_dest.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-MBVPEOS.prelim_science_dw]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-MBVPEOS.prelim_science_dw]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[student_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="student_id"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_id]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[student_id]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[student_name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="student_name"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_name]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[student_name]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[grade]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="grade"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[grade]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[grade]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[mathematics_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="mathematics_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[mathematics_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[mathematics_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[physical_science_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="physical_science_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[physical_science_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[physical_science_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[life_sciences_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="life_sciences_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_sciences_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[life_sciences_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[english_home_language_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="english_home_language_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[english_home_language_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[english_home_language_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[life_orientation_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="life_orientation_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_orientation_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[life_orientation_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[information_technology_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="information_technology_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[information_technology_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[information_technology_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[agricultural_science_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="agricultural_science_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[agricultural_science_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[agricultural_science_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[total_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="total_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[total_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[total_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].Columns[average_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="average_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[average_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[average_mark]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="student_id" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="student_name" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[grade]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="grade" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[mathematics_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="mathematics_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[physical_science_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="physical_science_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_sciences_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="life_sciences_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[english_home_language_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="english_home_language_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_orientation_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="life_orientation_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[information_technology_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="information_technology_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[agricultural_science_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="agricultural_science_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[total_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="total_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input].ExternalColumns[average_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="average_mark" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\grade_10_dest.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\grade_10_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\grade_10_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\grade_10_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\grade_11_dest"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="grade_11_dest"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[bronze].[grade_11_raw]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\grade_11_dest.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-MBVPEOS.prelim_science_dw]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-MBVPEOS.prelim_science_dw]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[student_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="student_id"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_id]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[student_id]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[student_name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="student_name"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_name]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[student_name]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[grade]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="grade"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[grade]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[grade]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[mathematics_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="mathematics_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[mathematics_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[mathematics_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[physical_science_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="physical_science_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[physical_science_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[physical_science_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[life_sciences_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="life_sciences_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_sciences_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[life_sciences_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[english_home_language_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="english_home_language_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[english_home_language_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[english_home_language_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[life_orientation_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="life_orientation_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_orientation_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[life_orientation_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[information_technology_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="information_technology_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[information_technology_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[information_technology_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[agricultural_science_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="agricultural_science_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[agricultural_science_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[agricultural_science_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[total_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="total_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[total_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[total_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].Columns[average_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="average_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[average_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[average_mark]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="student_id" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="student_name" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[grade]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="grade" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[mathematics_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="mathematics_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[physical_science_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="physical_science_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_sciences_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="life_sciences_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[english_home_language_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="english_home_language_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_orientation_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="life_orientation_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[information_technology_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="information_technology_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[agricultural_science_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="agricultural_science_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[total_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="total_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input].ExternalColumns[average_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="average_mark" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\grade_11_dest.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\grade_11_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\grade_11_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\grade_11_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\grade_12_dest"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="grade_12_dest"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[bronze].[grade_12_raw]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\grade_12_dest.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-MBVPEOS.prelim_science_dw]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-MBVPEOS.prelim_science_dw]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[student_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="student_id"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_id]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[student_id]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[student_name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="student_name"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_name]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[student_name]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[grade]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="grade"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[grade]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[grade]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[mathematics_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="mathematics_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[mathematics_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[mathematics_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[physical_science_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="physical_science_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[physical_science_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[physical_science_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[life_sciences_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="life_sciences_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_sciences_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[life_sciences_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[english_home_language_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="english_home_language_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[english_home_language_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[english_home_language_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[life_orientation_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="life_orientation_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_orientation_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[life_orientation_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[information_technology_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="information_technology_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[information_technology_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[information_technology_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[agricultural_science_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="agricultural_science_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[agricultural_science_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[agricultural_science_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[total_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="total_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[total_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[total_mark]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].Columns[average_mark]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="average_mark"
+                      externalMetadataColumnId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[average_mark]"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[average_mark]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="student_id" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[student_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="student_name" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[grade]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="grade" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[mathematics_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="mathematics_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[physical_science_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="physical_science_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_sciences_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="life_sciences_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[english_home_language_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="english_home_language_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[life_orientation_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="life_orientation_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[information_technology_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="information_technology_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[agricultural_science_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="agricultural_science_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[total_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="total_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input].ExternalColumns[average_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="average_mark" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\grade_12_dest.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\grade_12_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\grade_12_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\grade_12_dest.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\prelim_science_srce_file"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="7177"
+              name="prelim_science_srce_file"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\prelim_science_srce_file.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[prelim_science_srce_file]"
+                  connectionManagerRefId="Package.ConnectionManagers[prelim_science_srce_file]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[student_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[student_id]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[student_id]"
+                      name="student_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[student_name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[student_name]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[student_name]"
+                      name="student_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[grade]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[grade]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[grade]"
+                      name="grade"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[mathematics_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[mathematics_mark]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[mathematics_mark]"
+                      name="mathematics_mark"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[physical_science_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[physical_science_mark]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[physical_science_mark]"
+                      name="physical_science_mark"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[life_sciences_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[life_sciences_mark]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[life_sciences_mark]"
+                      name="life_sciences_mark"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[english_home_language_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[english_home_language_mark]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[english_home_language_mark]"
+                      name="english_home_language_mark"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[life_orientation_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[life_orientation_mark]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[life_orientation_mark]"
+                      name="life_orientation_mark"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[information_technology_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[information_technology_mark]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[information_technology_mark]"
+                      name="information_technology_mark"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[agricultural_science_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[agricultural_science_mark]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[agricultural_science_mark]"
+                      name="agricultural_science_mark"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[total_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[total_mark]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[total_mark]"
+                      name="total_mark"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[average_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[average_mark]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].Columns[average_mark]"
+                      name="average_mark"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[student_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="student_id" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[student_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="student_name" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[grade]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="grade" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[mathematics_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="mathematics_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[physical_science_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="physical_science_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[life_sciences_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="life_sciences_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[english_home_language_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="english_home_language_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[life_orientation_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="life_orientation_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[information_technology_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="information_technology_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[agricultural_science_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="agricultural_science_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[total_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="total_mark" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output].ExternalColumns[average_mark]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="average_mark" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Data Flow Task.Paths[Flat File Source Output]"
+              endId="Package\Data Flow Task\Conditional Split.Inputs[Conditional Split Input]"
+              name="Flat File Source Output"
+              startId="Package\Data Flow Task\prelim_science_srce_file.Outputs[Flat File Source Output]" />
+            <path
+              refId="Package\Data Flow Task.Paths[grade_10]"
+              endId="Package\Data Flow Task\grade_10_dest.Inputs[OLE DB Destination Input]"
+              name="grade_10"
+              startId="Package\Data Flow Task\Conditional Split.Outputs[grade_10]" />
+            <path
+              refId="Package\Data Flow Task.Paths[grade_11]"
+              endId="Package\Data Flow Task\grade_11_dest.Inputs[OLE DB Destination Input]"
+              name="grade_11"
+              startId="Package\Data Flow Task\Conditional Split.Outputs[grade_11]" />
+            <path
+              refId="Package\Data Flow Task.Paths[grade_12]"
+              endId="Package\Data Flow Task\grade_12_dest.Inputs[OLE DB Destination Input]"
+              name="grade_12"
+              startId="Package\Data Flow Task\Conditional Split.Outputs[grade_12]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\load_gold_tables"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F009B81B-9377-455D-AE95-81A6F724D711}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="load_gold_tables"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{227CB5A4-6CDD-47D3-9403-E174D1F472C8}"
+          SQLTask:SqlStatementSource="EXEC gold.usp_load_gold;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\load_silver_tables"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{33DE8EFC-D7CC-4416-AD7E-BCC5B49DD89C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="load_silver_tables"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{227CB5A4-6CDD-47D3-9403-E174D1F472C8}"
+          SQLTask:SqlStatementSource="EXEC silver.usp_load_silver;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{8D354836-D245-4AB7-95FB-220BC08AE1ED}"
+      DTS:From="Package\01_truncate_bronze_tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Data Flow Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{3242D699-7D6B-47D7-954E-CC70CA274523}"
+      DTS:From="Package\Data Flow Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\load_silver_tables" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{F3A5D204-97DB-4B87-A847-DAD176EE16E8}"
+      DTS:From="Package\load_silver_tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\load_gold_tables" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="204,41.6"
+          Id="Package\01_truncate_bronze_tables"
+          TopLeft="37.4999979510906,15.5999998915196" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\Data Flow Task"
+          TopLeft="105.833327550855,81.4666661001576" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="139.499997951091,57.1999998915196">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="41.5333295997647,24.2666662086381"
+              Start="0,0"
+              End="41.5333295997647,16.7666662086381">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.13333310431904" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.13333310431904"
+                    Point2="0,12.133333104319"
+                    Point3="4,12.133333104319" />
+                  <mssgle:LineSegment
+                    End="37.5333295997647,12.133333104319" />
+                  <mssgle:CubicBezierSegment
+                    Point1="37.5333295997647,12.133333104319"
+                    Point2="41.5333295997647,12.133333104319"
+                    Point3="41.5333295997647,16.133333104319" />
+                  <mssgle:LineSegment
+                    End="41.5333295997647,16.7666662086381" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="161.6,41.6"
+          Id="Package\load_silver_tables"
+          TopLeft="134.666659609311,161.499998915196" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="181.033327550855,123.066666100158">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="34.4333320584562,38.4333328150379"
+              Start="0,0"
+              End="34.4333320584562,30.9333328150379">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.2166664075189" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.2166664075189"
+                    Point2="0,19.2166664075189"
+                    Point3="4,19.2166664075189" />
+                  <mssgle:LineSegment
+                    End="30.4333320584562,19.2166664075189" />
+                  <mssgle:CubicBezierSegment
+                    Point1="30.4333320584562,19.2166664075189"
+                    Point2="34.4333320584562,19.2166664075189"
+                    Point3="34.4333320584562,23.2166664075189" />
+                  <mssgle:LineSegment
+                    End="34.4333320584562,30.9333328150379" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\load_gold_tables"
+          TopLeft="165.499992897113,230.499998643994" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="215.466659609311,203.099998915195">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="32.433333287802,27.3999997287988"
+              Start="0,0"
+              End="32.433333287802,19.8999997287988">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.69999986439942" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.69999986439942"
+                    Point2="0,13.6999998643994"
+                    Point3="4,13.6999998643994" />
+                  <mssgle:LineSegment
+                    End="28.433333287802,13.6999998643994" />
+                  <mssgle:CubicBezierSegment
+                    Point1="28.433333287802,13.6999998643994"
+                    Point2="32.433333287802,13.6999998643994"
+                    Point3="32.433333287802,17.6999998643994" />
+                  <mssgle:LineSegment
+                    End="32.433333287802,19.8999997287988" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Data Flow Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="192.8,41.6"
+          Id="Package\Data Flow Task\prelim_science_srce_file"
+          TopLeft="175.833323726224,51.9999996383985" />
+        <NodeLayout
+          Size="153.6,41.6"
+          Id="Package\Data Flow Task\Conditional Split"
+          TopLeft="206.666655374898,128.266665774716" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Flat File Source Output]"
+          TopLeft="272.233323726224,93.5999996383985">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="11.2333316486743,34.6666661363178"
+              Start="0,0"
+              End="11.2333316486743,27.1666661363178">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.3333330681589" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.3333330681589"
+                    Point2="0,17.3333330681589"
+                    Point3="4,17.3333330681589" />
+                  <mssgle:LineSegment
+                    End="7.23333164867427,17.3333330681589" />
+                  <mssgle:CubicBezierSegment
+                    Point1="7.23333164867427,17.3333330681589"
+                    Point2="11.2333316486743,17.3333330681589"
+                    Point3="11.2333316486743,21.3333330681589" />
+                  <mssgle:LineSegment
+                    End="11.2333316486743,27.1666661363178" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="148,41.6"
+          Id="Package\Data Flow Task\grade_10_dest"
+          TopLeft="39.1666645266944,221.866665123834" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[grade_10]"
+          TopLeft="247.066655374898,169.866665774716">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-133.899990848204,51.9999993491173"
+              Start="0,0"
+              End="-133.899990848204,44.4999993491173">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.9249144514022" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.9249144514022"
+                    Point2="0,17.9249144514022"
+                    Point3="-4,17.9249144514022" />
+                  <mssgle:LineSegment
+                    End="-129.899990848204,17.9249144514022" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-129.899990848204,17.9249144514022"
+                    Point2="-133.899990848204,17.9249144514022"
+                    Point3="-133.899990848204,21.9249144514022" />
+                  <mssgle:LineSegment
+                    End="-133.899990848204,44.4999993491173" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-88.3778079241019,22.9249144514022,42.855625,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Data Flow Task\grade_11_dest"
+          TopLeft="192.499989482264,222.733331784474" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[grade_11]"
+          TopLeft="283.466655374898,169.866665774716">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-26.1666658926339,52.8666660097573"
+              Start="0,0"
+              End="-26.1666658926339,45.3666660097573">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.4333330048786" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.4333330048786"
+                    Point2="0,26.4333330048786"
+                    Point3="-4,26.4333330048786" />
+                  <mssgle:LineSegment
+                    End="-22.1666658926339,26.4333330048786" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-22.1666658926339,26.4333330048786"
+                    Point2="-26.1666658926339,26.4333330048786"
+                    Point3="-26.1666658926339,30.4333330048786" />
+                  <mssgle:LineSegment
+                    End="-26.1666658926339,45.3666660097573" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-34.308508727567,31.4333330048786,42.4503515625,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Data Flow Task\grade_12_dest"
+          TopLeft="327.49998210619,224.466665105753" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[grade_12]"
+          TopLeft="319.866655374898,169.866665774716">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="72.4333267312913,54.5999993310371"
+              Start="0,0"
+              End="72.4333267312913,47.0999993310371">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.8211601789582" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.8211601789582"
+                    Point2="0,18.8211601789582"
+                    Point3="4,18.8211601789582" />
+                  <mssgle:LineSegment
+                    End="68.4333267312913,18.8211601789582" />
+                  <mssgle:CubicBezierSegment
+                    Point1="68.4333267312913,18.8211601789582"
+                    Point2="72.4333267312913,18.8211601789582"
+                    Point3="72.4333267312913,22.8211601789582" />
+                  <mssgle:LineSegment
+                    End="72.4333267312913,47.0999993310371" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="14.8059407093956,23.8211601789582,42.8214453125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\grade_10_dest">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\grade_11_dest">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\grade_12_dest">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
