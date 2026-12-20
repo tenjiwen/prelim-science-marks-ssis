@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="29"
-  DTS:VersionGUID="{EA500841-A80D-4BF8-A331-C85FBF8B5E45}">
+  DTS:VersionBuild="30"
+  DTS:VersionGUID="{763809D1-8AC2-4F7A-8BD4-EACA56A2D100}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -57,7 +57,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x0022_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="C:\Users\User\Desktop\LEARN\DataEngineering\prelim-science-marks-ssis\data\prelim_science_students_marks.csv">
+          DTS:ConnectionString="C:\ETL_Data\prelim_science\prelim_science_students_marks.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="student_id"
-              DTS:DTSID="{9F45A59A-93B8-44E6-8ED9-3528BD1253F9}"
+              DTS:DTSID="{1FCAB3F1-64C8-45AE-94E5-804B45E2E375}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="student_name"
-              DTS:DTSID="{5D33D7EE-521C-452D-B7EA-866DE73911CC}"
+              DTS:DTSID="{083AD7B6-9C9F-4F46-8A7B-94B47BCE8939}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -84,7 +84,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="grade"
-              DTS:DTSID="{2D1BA51F-28E1-4F2D-B011-EACAB12B9F4C}"
+              DTS:DTSID="{754BE422-E028-4A96-91B4-F69DA7703A1A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -93,7 +93,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="mathematics_mark"
-              DTS:DTSID="{031E5780-41EC-4FC4-B8C8-FD4A439E0C7C}"
+              DTS:DTSID="{789AAF42-4DE2-412C-8C97-836083568BF5}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -102,7 +102,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="physical_science_mark"
-              DTS:DTSID="{6BEFB2D4-C286-4CE8-8304-6CA35ABCEDAD}"
+              DTS:DTSID="{918FEC34-D29F-4770-8EA4-AC3736EFFF12}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -111,7 +111,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="life_sciences_mark"
-              DTS:DTSID="{7BAE76FA-4CB2-483F-8E14-6DE8031345D6}"
+              DTS:DTSID="{38774E26-D5B0-401D-B0ED-980DB36A094B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -120,7 +120,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="english_home_language_mark"
-              DTS:DTSID="{B8984C16-23FD-4177-B341-590BAD8F1E00}"
+              DTS:DTSID="{B0250998-2191-4ED3-87D9-AFAFFBCF5846}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -129,7 +129,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="life_orientation_mark"
-              DTS:DTSID="{A903738A-6414-472B-B5B4-8D1EE9AEF1E5}"
+              DTS:DTSID="{C4B0C214-DCFE-4B40-B746-0C451C05D284}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -138,7 +138,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="information_technology_mark"
-              DTS:DTSID="{3E46946C-1D20-4741-A327-1297EB979D97}"
+              DTS:DTSID="{6B4FC388-AD56-48E9-8427-8D17D099EC62}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -147,7 +147,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="agricultural_science_mark"
-              DTS:DTSID="{F966AC9A-33D1-4CC8-B8EA-3CF7C51A1FD8}"
+              DTS:DTSID="{517C3E74-207C-4B39-98DC-03D760D4A3A4}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -156,7 +156,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="total_mark"
-              DTS:DTSID="{0494CB18-22D9-4BB2-909D-458FE2539ABD}"
+              DTS:DTSID="{A6391A69-7435-4D22-9B20-8AACA1A270AB}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -165,7 +165,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="average_mark"
-              DTS:DTSID="{8A5095CE-AA7A-4862-82A6-5FE0CAD4F188}"
+              DTS:DTSID="{D813F788-3796-4971-BA4B-FCB2A01F860B}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
