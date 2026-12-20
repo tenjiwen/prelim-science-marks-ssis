@@ -1,5 +1,5 @@
 -- ============================================================================
--- 04_gold_validation_queries.sql
+-- 06_gold_validation_queries.sql
 -- Pipeline row-count reconciliation & analytical reporting queries
 -- ============================================================================
 
@@ -110,13 +110,31 @@ WITH all_silver AS (
     SELECT * FROM silver.grade_12_cleaned
 )
 SELECT
-    grade_band,
-    student_id,
-    student_name,
-    average_mark,
-    subjects_failed,
-    overall_result
-FROM all_silver
-WHERE subjects_failed = 1
-ORDER BY grade_band, average_mark DESC;
+    s.grade_band,
+    s.student_id,
+    s.student_name,
+    s.subjects_failed,
+    fs.failed_subjects,
+    s.average_mark,
+    s.overall_result
+FROM all_silver s
+CROSS APPLY (
+    SELECT STRING_AGG(
+        CONCAT(v.subject_name, ' (', v.mark, ')'),
+        ', '
+    ) AS failed_subjects
+    FROM (
+        VALUES
+            ('Mathematics',             s.mathematics_mark),
+            ('Physical Science',        s.physical_science_mark),
+            ('Life Sciences',           s.life_sciences_mark),
+            ('English Home Language',   s.english_home_language_mark),
+            ('Life Orientation',        s.life_orientation_mark),
+            ('Information Technology',  s.information_technology_mark),
+            ('Agricultural Science',    s.agricultural_science_mark)
+    ) v (subject_name, mark)
+    WHERE v.mark < 40
+) fs
+WHERE s.subjects_failed = 1
+ORDER BY s.grade_band, s.average_mark DESC;
 GO
